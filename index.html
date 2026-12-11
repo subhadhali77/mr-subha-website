@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Subha Dhali Studio | Official Apps, Privacy Policies & Developer Hub</title>
+  <meta name="description" content="Official developer portfolio, Android app showcase, Google Play Privacy Policies, Account Deletion center, and AdMob verification hub by Subha Dhali." />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            brand: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+              900: '#312e81',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.4); border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: rgba(148, 163, 184, 0.7); }
+    .glass-nav { backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-200 antialiased selection:bg-indigo-500 selection:text-white">
+
+  <!-- Toast Notification Banner -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0">
+    <div class="flex items-center gap-3 bg-slate-900 dark:bg-slate-800 text-white px-4 py-3 rounded-xl shadow-xl border border-slate-700/80 text-sm font-medium">
+      <span id="toast-icon" class="text-emerald-400">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 13l4 4L19 7"/></svg>
+      </span>
+      <span id="toast-message">Copied to clipboard!</span>
+    </div>
+  </div>
+
+  <!-- Top Navigation Header -->
+  <header class="sticky top-0 z-40 glass-nav bg-white/85 dark:bg-slate-900/85 border-b border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16">
+        <!-- Brand Logo -->
+        <a href="#home" class="flex items-center gap-3 group">
+          <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white font-bold text-lg shadow-md group-hover:scale-105 transition-transform">
+            SD
+          </div>
+          <div>
+            <span class="block font-bold text-slate-900 dark:text-white tracking-tight leading-none">Subha Dhali Studio</span>
+            <span class="text-[11px] font-medium text-slate-500 dark:text-slate-400">Android & Web Developer Hub</span>
+          </div>
+        </a>
+
+        <!-- Desktop Nav Links -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-600 dark:text-slate-300">
+          <a href="#apps" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Apps</a>
+          <a href="#privacy-center" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Privacy Policies</a>
+          <a href="#account-deletion" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Data Deletion</a>
+          <a href="#terms" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Terms</a>
+          <a href="#admob-hub" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">AdMob / Verification</a>
+          <a href="#contact" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Actions: Theme Toggle & Manage Apps Button -->
+        <div class="flex items-center gap-2 sm:gap-3">
+          <button onclick="toggleTheme()" aria-label="Toggle Dark Mode" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+            <svg id="sun-icon" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+            <svg id="moon-icon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+          </button>
+
+          <button onclick="openAdminModal()" class="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs sm:text-sm font-semibold shadow-sm transition-all">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"/></svg>
+            <span>Manage Apps</span>
+          </button>
+
+          <!-- Mobile Hamburger -->
+          <button onclick="toggleMobileMenu()" aria-label="Menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Menu -->
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2">
+      <a href="#apps" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Published & Beta Apps</a>
+      <a href="#privacy-center" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">App Privacy Policies</a>
+      <a href="#account-deletion" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Account & Data Deletion</a>
+      <a href="#terms" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Terms & Conditions</a>
+      <a href="#admob-hub" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">AdMob & Play Verification</a>
+      <a href="#contact" onclick="toggleMobileMenu()" class="block py-2 px-3 rounded-lg text-sm font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Developer Contact</a>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="relative overflow-hidden pt-12 pb-16 sm:pt-16 sm:pb-20 border-b border-slate-200/80 dark:border-slate-800">
+    <div class="absolute inset-0 -z-10 bg-[radial-gradient(ellipse_at_top_right,_var(--tw-gradient-stops))] from-indigo-100/70 via-slate-50 to-emerald-50/40 dark:from-indigo-950/30 dark:via-slate-950 dark:to-emerald-950/20"></div>
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid lg:grid-cols-12 gap-10 items-center">
+        <div class="lg:col-span-7 space-y-6">
+          <div class="inline-flex items-center gap-2 px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-800/80 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Verified Google Play Developer Hub • Kolkata, India
+          </div>
+
+          <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-[1.15]">
+            Building Engaging Mobile Games & Smart Utility Apps.
+          </h1>
+
+          <p class="text-base sm:text-lg text-slate-600 dark:text-slate-300 leading-relaxed max-w-2xl">
+            Welcome to the official portal of <strong class="text-slate-900 dark:text-white">Subha Dhali</strong>. Explore our Android applications, access dedicated Google Play Privacy Policies, submit data deletion requests, and verify developer credentials.
+          </p>
+
+          <div class="flex flex-wrap gap-3 pt-1">
+            <a href="#apps" class="px-5 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-semibold text-sm shadow-md shadow-indigo-500/20 transition-all">
+              Explore Apps (<span id="hero-app-count">5</span>)
+            </a>
+            <a href="#privacy-center" class="px-5 py-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm border border-slate-200 dark:border-slate-700 transition-all">
+              Privacy Policy Generator & Hub
+            </a>
+            <a href="#account-deletion" class="px-5 py-3 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm border border-slate-200 dark:border-slate-700 transition-all">
+              Account Deletion
+            </a>
+          </div>
+        </div>
+
+        <!-- Developer Verification Card -->
+        <div class="lg:col-span-5">
+          <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 shadow-xl shadow-slate-200/50 dark:shadow-none border border-slate-200 dark:border-slate-800 space-y-4">
+            <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+              <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-xl">
+                  SD
+                </div>
+                <div>
+                  <h2 class="font-bold text-slate-900 dark:text-white text-base">Subha Dhali</h2>
+                  <p class="text-xs text-slate-500 dark:text-slate-400">Independent App Publisher</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-300 text-xs font-semibold">
+                Play Console Ready
+              </span>
+            </div>
+
+            <div class="space-y-3 text-sm">
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500 dark:text-slate-400">Official Support Email</span>
+                <a href="mailto:subhadhali77@gmail.com" class="font-mono text-xs sm:text-sm font-medium text-indigo-600 dark:text-indigo-400 hover:underline">subhadhali77@gmail.com</a>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500 dark:text-slate-400">Developer Phone</span>
+                <a href="tel:+916291268069" class="font-mono text-xs sm:text-sm font-medium text-slate-800 dark:text-slate-200">+91 6291268069</a>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500 dark:text-slate-400">AdMob Publisher ID</span>
+                <span class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-2 py-1 rounded text-slate-700 dark:text-slate-300">pub-4053690236550719</span>
+              </div>
+              <div class="flex items-center justify-between">
+                <span class="text-slate-500 dark:text-slate-400">Location</span>
+                <span class="font-medium text-slate-800 dark:text-slate-200">Kolkata, West Bengal, India</span>
+              </div>
+            </div>
+
+            <div class="pt-2">
+              <button onclick="copyCurrentSiteUrl()" class="w-full py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+                <span>Copy Website URL for Play Console Store Settings</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- App Showcase & Listing Grid -->
+  <section id="apps" class="py-16 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+      <div>
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">Portfolio & App Directory</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">Published & Testing Applications</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">Click any app to view full details, Play Store status, or open its dedicated Privacy Policy link.</p>
+      </div>
+
+      <!-- Search & Category Filter -->
+      <div class="flex flex-col sm:flex-row gap-3 w-full md:w-auto">
+        <div class="relative">
+          <input type="text" id="app-search" oninput="renderApps()" placeholder="Search app or package ID..." class="w-full sm:w-64 pl-9 pr-4 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+          <svg class="w-4 h-4 text-slate-400 absolute left-3 top-3" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+        </div>
+        <select id="category-filter" onchange="renderApps()" class="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500">
+          <option value="ALL">All Categories</option>
+          <option value="Game">Games & Trivia</option>
+          <option value="Utility">Tools & Productivity</option>
+          <option value="Communication">Social & Communication</option>
+          <option value="Medical">Health & Medical Reference</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Apps Grid Container -->
+    <div id="apps-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <!-- Dynamically populated via JS -->
+    </div>
+  </section>
+
+  <!-- Dedicated Privacy Policy Hub (Google Play Console Compliant) -->
+  <section id="privacy-center" class="py-16 bg-white dark:bg-slate-900/60 border-y border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Google Play Data Safety & Policy Compliance</span>
+        <h2 class="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white mt-1">App Privacy Policy Center</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-2">
+          Select an application below to view its tailored Privacy Policy and copy its direct URL for Google Play Console submission.
+        </p>
+      </div>
+
+      <!-- App Selector Pills -->
+      <div id="policy-tabs" class="flex flex-wrap items-center justify-center gap-2 mb-6">
+        <!-- Dynamically populated -->
+      </div>
+
+      <!-- Direct Copyable Privacy Policy URL Bar -->
+      <div class="bg-slate-100 dark:bg-slate-800/90 p-3.5 rounded-2xl border border-slate-200 dark:border-slate-700 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-3 mb-6">
+        <div class="flex items-center gap-2.5 overflow-hidden">
+          <span class="px-2.5 py-1 rounded-lg bg-indigo-600 text-white text-[11px] font-bold uppercase shrink-0">Play Console URL</span>
+          <code id="policy-direct-url" class="text-xs sm:text-sm font-mono text-slate-700 dark:text-slate-200 truncate">https://your-domain.web.app/#privacy-brain-challenge</code>
+        </div>
+        <button onclick="copyPolicyUrl()" class="px-4 py-2 rounded-xl bg-slate-900 dark:bg-indigo-600 hover:bg-slate-800 dark:hover:bg-indigo-700 text-white text-xs font-semibold shrink-0 flex items-center justify-center gap-1.5 transition-colors">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3"/></svg>
+          <span>Copy Policy Link</span>
+        </button>
+      </div>
+
+      <!-- Rendered Privacy Policy Document -->
+      <article id="privacy-document" class="bg-slate-50 dark:bg-slate-950 rounded-2xl p-6 sm:p-10 border border-slate-200 dark:border-slate-800 shadow-sm space-y-6 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+        <!-- Dynamically populated based on selected app -->
+      </article>
+    </div>
+  </section>
+
+  <!-- Account & Data Deletion Request Section (Mandatory for Google Sign-In / Firestore Apps) -->
+  <section id="account-deletion" class="py-16 max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 sm:p-10 border border-slate-200 dark:border-slate-800 shadow-sm">
+      <div class="grid md:grid-cols-12 gap-8 items-start">
+        <div class="md:col-span-6 space-y-4">
+          <span class="inline-block px-3 py-1 rounded-full bg-rose-50 dark:bg-rose-950/60 text-rose-600 dark:text-rose-400 text-xs font-bold">
+            Google Play Data Safety Requirement
+          </span>
+          <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Account & Data Deletion Request</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            For applications that support user authentication or cloud profiles (such as <strong>Brain Challenge</strong> and <strong>বার্তা (Barta)</strong>), users have the full right to request permanent deletion of their account and associated cloud data at any time.
+          </p>
+
+          <div class="bg-slate-50 dark:bg-slate-950 p-4 rounded-2xl border border-slate-200 dark:border-slate-800 space-y-2 text-xs sm:text-sm">
+            <h3 class="font-bold text-slate-900 dark:text-white">What happens when you request deletion:</h3>
+            <ul class="list-disc pl-5 space-y-1.5 text-slate-600 dark:text-slate-400">
+              <li><strong>Deleted Data:</strong> Your Firebase Authentication UID, display name, email address, profile avatar, game scores/XP, and stored chat records are permanently purged within <strong>7 business days</strong>.</li>
+              <li><strong>Retained Data:</strong> Anonymous, aggregated crash logs or non-identifiable financial/ad-impression records required for legal or anti-fraud compliance may be retained briefly without personal identifiers.</li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Interactive Deletion Form -->
+        <div class="md:col-span-6 bg-slate-50 dark:bg-slate-950 p-6 rounded-2xl border border-slate-200 dark:border-slate-800">
+          <form onsubmit="handleDeletionRequest(event)" class="space-y-4">
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400 mb-1.5">Select Application</label>
+              <select id="del-app-select" required class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                <!-- Populated dynamically -->
+              </select>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400 mb-1.5">Registered Email / Phone / User ID</label>
+              <input type="text" id="del-user-id" required placeholder="e.g., player@gmail.com" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none" />
+            </div>
+            <div>
+              <label class="block text-xs font-semibold uppercase tracking-wide text-slate-600 dark:text-slate-400 mb-1.5">Deletion Scope</label>
+              <select id="del-scope" class="w-full px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-900 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                <option value="Full Account & All Cloud Data">Delete Entire Account & All Associated Data</option>
+                <option value="Game Progress / Cloud Backup Only">Keep Account, Delete Cloud Data / History Only</option>
+              </select>
+            </div>
+            <button type="submit" class="w-full py-3 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-semibold text-sm shadow-sm transition-colors">
+              Submit Data Deletion Request
+            </button>
+            <p class="text-[11px] text-center text-slate-500 dark:text-slate-400">
+              Clicking submit opens your email client pre-addressed to <strong>subhadhali77@gmail.com</strong> for immediate verification.
+            </p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Terms & Conditions + AdMob app-ads.txt Verification Hub -->
+  <section id="terms" class="py-16 bg-slate-100/70 dark:bg-slate-900/40 border-t border-slate-200/80 dark:border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-12 gap-8">
+      
+      <!-- Terms & Conditions -->
+      <div class="lg:col-span-7 bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 space-y-4">
+        <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400">User Agreement</span>
+        <h2 class="text-2xl font-bold text-slate-900 dark:text-white">Terms & Conditions</h2>
+        <div class="space-y-3 text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+          <p><strong>1. Acceptance of Terms:</strong> By downloading, installing, or using any mobile application or web service published by <strong>Subha Dhali Studio</strong>, you agree to comply with these Terms & Conditions and Google Play's Terms of Service.</p>
+          <p><strong>2. Age Restrictions:</strong> Certain applications, such as <em>Brain Challenge</em>, are intended strictly for users aged <strong>18 years and older</strong>. Users under the applicable age threshold must not access age-restricted applications.</p>
+          <p><strong>3. Medical Disclaimer (MedGuide AI):</strong> Any health, drug, or medical reference information provided in <em>MedGuide AI</em> is strictly for educational and informational purposes only and must never replace professional medical advice, diagnosis, or treatment from a licensed physician.</p>
+          <p><strong>4. Fair Play & Intellectual Property:</strong> All source code, 3D assets, UI graphics, quizzes, and branding belong exclusively to Subha Dhali. Cheating, reverse-engineering, automated scraping, or clicking advertisements fraudulently is strictly prohibited.</p>
+          <p><strong>5. Advertisements & Third-Party Services:</strong> Free versions of our applications display advertisements served via Google AdMob and utilize Google Firebase infrastructure. We are not responsible for external third-party websites linked within advertisements.</p>
+        </div>
+      </div>
+
+      <!-- AdMob app-ads.txt Setup & Verification Card -->
+      <div id="admob-hub" class="lg:col-span-5 bg-white dark:bg-slate-900 rounded-2xl p-6 sm:p-8 border border-slate-200 dark:border-slate-800 space-y-5 flex flex-col justify-between">
+        <div class="space-y-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">AdMob & Play Store Setup</span>
+            <span class="px-2.5 py-0.5 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-semibold">Verified Snippet</span>
+          </div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">AdMob <code class="text-indigo-600 dark:text-indigo-400">app-ads.txt</code> Configuration</h2>
+          <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            To authorize Google AdMob inventory for all apps under developer <strong>Subha Dhali</strong>, host a plain-text file named <code class="font-mono text-xs bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded">app-ads.txt</code> at the root domain (e.g., <code class="font-mono text-xs">https://your-site.web.app/app-ads.txt</code>) containing this exact record:
+          </p>
+
+          <div class="bg-slate-950 text-emerald-400 p-4 rounded-xl font-mono text-xs overflow-x-auto border border-slate-800 select-all">
+            google.com, pub-4053690236550719, DIRECT, f08c47fec0942fa0
+          </div>
+
+          <button onclick="copyAppAdsTxt()" class="w-full py-2.5 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold flex items-center justify-center gap-2 transition-colors">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+            <span>Copy app-ads.txt Line</span>
+          </button>
+        </div>
+
+        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 text-xs text-slate-500 dark:text-slate-400 space-y-1.5">
+          <p class="font-semibold text-slate-700 dark:text-slate-300">Quick Deployment Checklist:</p>
+          <p>1. Place <code class="font-mono">index.html</code> and <code class="font-mono">app-ads.txt</code> inside your Firebase <code class="font-mono">public/</code> folder.</p>
+          <p>2. Add your hosted website URL inside Play Console → <strong>Store settings → Website</strong>.</p>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Footer & Contact -->
+  <footer id="contact" class="bg-slate-950 text-slate-300 pt-14 pb-10 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid md:grid-cols-3 gap-10 pb-10 border-b border-slate-800">
+        <div class="space-y-3">
+          <div class="flex items-center gap-3">
+            <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-indigo-600 to-emerald-500 flex items-center justify-center text-white font-bold">SD</div>
+            <span class="font-bold text-white text-lg">Subha Dhali Studio</span>
+          </div>
+          <p class="text-sm text-slate-400 leading-relaxed">
+            Crafting high-performance Android games, utility tools, and AI-assisted applications with strict adherence to user privacy and Google Play quality guidelines.
+          </p>
+        </div>
+
+        <div class="space-y-2.5 text-sm">
+          <h3 class="font-bold text-white uppercase tracking-wider text-xs">Quick Compliance Links</h3>
+          <ul class="space-y-2 text-slate-400">
+            <li><a href="#apps" class="hover:text-white transition-colors">All Published Applications</a></li>
+            <li><a href="#privacy-center" class="hover:text-white transition-colors">App Privacy Policies</a></li>
+            <li><a href="#account-deletion" class="hover:text-white transition-colors">User Data & Account Deletion</a></li>
+            <li><a href="#terms" class="hover:text-white transition-colors">Terms & Conditions</a></li>
+          </ul>
+        </div>
+
+        <div class="space-y-2.5 text-sm">
+          <h3 class="font-bold text-white uppercase tracking-wider text-xs">Official Developer Contact</h3>
+          <p class="text-slate-400"><strong>Developer:</strong> Subha Dhali</p>
+          <p class="text-slate-400"><strong>Email:</strong> <a href="mailto:subhadhali77@gmail.com" class="text-indigo-400 hover:underline">subhadhali77@gmail.com</a></p>
+          <p class="text-slate-400"><strong>Phone:</strong> <a href="tel:+916291268069" class="hover:text-white">+91 6291268069</a></p>
+          <p class="text-slate-400"><strong>Address:</strong> Kolkata, West Bengal, India</p>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slate-500">
+        <p>© 2026 Subha Dhali Studio. All rights reserved.</p>
+        <p>Google Play & AdMob Verified Developer Portal</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- App Details Modal -->
+  <div id="app-detail-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-lg w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-5 relative animate-fadeIn">
+      <button onclick="closeDetailModal()" aria-label="Close modal" class="absolute top-5 right-5 p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+      </button>
+      <div id="modal-body-content" class="space-y-4">
+        <!-- Populated dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Admin / Manage Apps Modal (Add New App & Export Config) -->
+  <div id="admin-modal" class="fixed inset-0 z-50 hidden bg-slate-950/70 backdrop-blur-sm flex items-center justify-center p-4 overflow-y-auto">
+    <div class="bg-white dark:bg-slate-900 rounded-3xl max-w-2xl w-full p-6 sm:p-8 border border-slate-200 dark:border-slate-800 shadow-2xl space-y-6 my-8 relative">
+      <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-4">
+        <div>
+          <h2 class="text-xl font-bold text-slate-900 dark:text-white">App Listing & Privacy Manager</h2>
+          <p class="text-xs text-slate-500 dark:text-slate-400">Add a new app to automatically generate its store card & Play Console Privacy Policy.</p>
+        </div>
+        <button onclick="closeAdminModal()" class="p-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-white">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"/></svg>
+        </button>
+      </div>
+
+      <!-- Add New App Form -->
+      <form onsubmit="handleAddNewApp(event)" class="grid sm:grid-cols-2 gap-4 text-sm">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">App Name *</label>
+          <input type="text" id="new-app-name" required placeholder="e.g., Super Math Quiz" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Package ID *</label>
+          <input type="text" id="new-app-pkg" required placeholder="e.g., com.subha.mathquiz" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 font-mono text-xs" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Category *</label>
+          <select id="new-app-cat" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700">
+            <option value="Game">Game</option>
+            <option value="Utility">Utility</option>
+            <option value="Communication">Communication</option>
+            <option value="Medical">Medical</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Target Audience *</label>
+          <select id="new-app-age" class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700">
+            <option value="18+ (Adults Only)">18+ (Adults Only)</option>
+            <option value="13+ (Teens & Adults)">13+ (Teens & Adults)</option>
+            <option value="Everyone (General Audience)">Everyone (General Audience)</option>
+          </select>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Short Description *</label>
+          <textarea id="new-app-desc" rows="2" required placeholder="Describe key features of your application..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700"></textarea>
+        </div>
+        <div class="sm:col-span-2">
+          <label class="block text-xs font-semibold text-slate-600 dark:text-slate-400 mb-1">Google Play Store URL (Optional)</label>
+          <input type="url" id="new-app-url" placeholder="https://play.google.com/store/apps/details?id=..." class="w-full px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-700 text-xs" />
+        </div>
+
+        <!-- Data Safety Flags for Auto Privacy Policy -->
+        <div class="sm:col-span-2 bg-slate-50 dark:bg-slate-950 p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 space-y-2">
+          <span class="block text-xs font-bold text-slate-700 dark:text-slate-300">Data & SDK Disclosures (Auto-updates Privacy Policy):</span>
+          <div class="flex flex-wrap gap-4 text-xs">
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="flag-admob" checked class="rounded text-indigo-600" />
+              <span>Uses Google AdMob Ads</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="flag-auth" class="rounded text-indigo-600" />
+              <span>Google Sign-In / User Login</span>
+            </label>
+            <label class="flex items-center gap-2 cursor-pointer">
+              <input type="checkbox" id="flag-firestore" class="rounded text-indigo-600" />
+              <span>Firebase Cloud / Leaderboard</span>
+            </label>
+          </div>
+        </div>
+
+        <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-3 pt-2">
+          <button type="button" onclick="resetDefaultApps()" class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-semibold text-slate-600 dark:text-slate-300">
+            Reset to Default 5 Apps
+          </button>
+          <div class="flex gap-2">
+            <button type="button" onclick="exportUpdatedHtml()" class="px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-semibold">
+              Download Updated HTML
+            </button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold">
+              + Add App Now
+            </button>
+          </div>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Application Logic & Data Store -->
+  <script>
+    // Default Pre-Configured Apps for Subha Dhali Studio
+    const DEFAULT_APPS = [
+      {
+        id: "brain-challenge",
+        name: "Brain Challenge",
+        packageId: "com.subha.brainchallenge",
+        category: "Game",
+        status: "Closed Testing (v1.0.1)",
+        targetAge: "18+ (Adults Only)",
+        iconBg: "from-indigo-600 to-violet-600",
+        iconText: "BC",
+        playUrl: "https://play.google.com/store/apps/details?id=com.subha.brainchallenge",
+        description: "An interactive Trivia & 3D Neural Memory Arena game featuring non-repeating brain teasers, daily cognitive challenges, and cognitive skill tracking.",
+        features: ["3D Neural Memory Arena", "Non-Repeat Smart Quiz Engine", "Google Sign-In & Cloud Progress", "AdMob Rewarded Hints"],
+        disclosures: { admob: true, auth: true, firestore: true }
+      },
+      {
+        id: "hero-liquid-puzzle",
+        name: "Hero",
+        packageId: "com.subha.hero",
+        category: "Game",
+        status: "Published / Active",
+        targetAge: "Everyone (General Audience)",
+        iconBg: "from-cyan-500 to-blue-600",
+        iconText: "HR",
+        playUrl: "https://play.google.com/store/apps/details?id=com.subha.hero",
+        description: "A satisfying liquid-sorting color puzzle game with dynamic fluid physics, SoundPool tactile audio feedback, and a competitive Global Top 50 Leaderboard.",
+        features: ["Global Top 50 Leaderboard", "Low-Latency SoundPool Audio", "Hundreds of Strategic Levels", "Cloud Score Sync"],
+        disclosures: { admob: true, auth: true, firestore: true }
+      },
+      {
+        id: "qr-studio-pro",
+        name: "QR Studio Pro",
+        packageId: "com.subha.qrstudiopro",
+        category: "Utility",
+        status: "Published / Active",
+        targetAge: "Everyone (General Audience)",
+        iconBg: "from-emerald-500 to-teal-600",
+        iconText: "QR",
+        playUrl: "https://play.google.com/store/apps/details?id=com.subha.qrstudiopro",
+        description: "All-in-one QR code generator, instant scanner, and multi-layer restaurant menu card & photo editing studio with custom logo embedding.",
+        features: ["Custom Styled QR Generator", "Multi-Layer Menu Card Designer", "High-Resolution Export", "Offline Local Processing"],
+        disclosures: { admob: true, auth: false, firestore: false }
+      },
+      {
+        id: "barta-messenger",
+        name: "বার্তা (Barta)",
+        packageId: "com.subha.barta",
+        category: "Communication",
+        status: "Published / Active",
+        targetAge: "13+ (Teens & Adults)",
+        iconBg: "from-sky-500 to-indigo-600",
+        iconText: "বা",
+        playUrl: "https://play.google.com/store/apps/details?id=com.subha.barta",
+        description: "Fast, lightweight real-time messaging and voice/video calling application built with Firebase Firestore for instant, reliable communication.",
+        features: ["Real-Time Instant Messaging", "Voice & Video Calling Support", "Secure Firebase Authentication", "Media & Status Sharing"],
+        disclosures: { admob: true, auth: true, firestore: true }
+      },
+      {
+        id: "medguide-ai",
+        name: "মেডগাইড এআই (MedGuide AI)",
+        packageId: "com.subha.medguideai",
+        category: "Medical",
+        status: "Published / Active",
+        targetAge: "18+ (Adults Only)",
+        iconBg: "from-rose-500 to-orange-500",
+        iconText: "MG",
+        playUrl: "https://play.google.com/store/apps/details?id=com.subha.medguideai",
+        description: "Comprehensive offline Indian medicine reference and drug composition dictionary designed for quick generic lookups, dosage awareness, and medical education.",
+        features: ["Offline Indian Drug Dictionary", "Generic & Brand Composition Search", "Smart AI Reference Assistant", "Zero Personal Health Tracking"],
+        disclosures: { admob: true, auth: false, firestore: false }
+      }
+    ];
+
+    let appsList = [];
+    let selectedPolicyAppId = "brain-challenge";
+
+    // Load apps from localStorage or initialize defaults
+    function initStore() {
+      try {
+        const saved = localStorage.getItem("subha_studio_apps_v1");
+        appsList = saved ? JSON.parse(saved) : [...DEFAULT_APPS];
+      } catch (e) {
+        appsList = [...DEFAULT_APPS];
+      }
+
+      // Check URL hash for direct app privacy policy link (e.g., #privacy-brain-challenge)
+      const hash = window.location.hash;
+      if (hash && hash.startsWith("#privacy-")) {
+        const targetId = hash.replace("#privacy-", "");
+        if (appsList.some(a => a.id === targetId)) {
+          selectedPolicyAppId = targetId;
+        }
+      }
+
+      renderApps();
+      renderPolicySelector();
+      renderPrivacyDocument(selectedPolicyAppId);
+      populateDeletionDropdown();
+    }
+
+    function saveStore() {
+      try {
+        localStorage.setItem("subha_studio_apps_v1", JSON.stringify(appsList));
+      } catch (e) {
+        console.warn("Storage unavailable", e);
+      }
+    }
+
+    // Render App Cards in Showcase Grid
+    function renderApps() {
+      const grid = document.getElementById("apps-grid");
+      const searchVal = (document.getElementById("app-search")?.value || "").toLowerCase();
+      const catVal = document.getElementById("category-filter")?.value || "ALL";
+      document.getElementById("hero-app-count").textContent = appsList.length;
+
+      const filtered = appsList.filter(app => {
+        const matchesCat = catVal === "ALL" || app.category === catVal;
+        const matchesSearch = app.name.toLowerCase().includes(searchVal) ||
+                              app.packageId.toLowerCase().includes(searchVal) ||
+                              app.description.toLowerCase().includes(searchVal);
+        return matchesCat && matchesSearch;
+      });
+
+      if (filtered.length === 0) {
+        grid.innerHTML = `<div class="col-span-full text-center py-12 bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 text-slate-500">No applications matched your filter criteria.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(app => `
+        <div class="bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-200/90 dark:border-slate-800 shadow-sm hover:shadow-lg hover:border-indigo-300 dark:hover:border-indigo-700 transition-all flex flex-col justify-between">
+          <div class="space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <div class="flex items-center gap-3.5">
+                <div class="w-13 h-13 w-12 h-12 rounded-2xl bg-gradient-to-br ${app.iconBg || 'from-indigo-600 to-purple-600'} flex items-center justify-center text-white font-extrabold text-lg shadow-sm shrink-0">
+                  ${app.iconText || app.name.substring(0, 2).toUpperCase()}
+                </div>
+                <div>
+                  <h3 class="font-bold text-slate-900 dark:text-white text-lg leading-tight">${app.name}</h3>
+                  <p class="font-mono text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">${app.packageId}</p>
+                </div>
+              </div>
+              <span class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[11px] font-semibold shrink-0">
+                ${app.category}
+              </span>
+            </div>
+
+            <p class="text-sm text-slate-600 dark:text-slate-300 line-clamp-3 leading-relaxed">
+              ${app.description}
+            </p>
+
+            <div class="flex flex-wrap gap-1.5">
+              <span class="px-2 py-0.5 rounded-md bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[11px] font-medium">
+                ${app.status}
+              </span>
+              <span class="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[11px] font-medium">
+                Age: ${app.targetAge}
+              </span>
+            </div>
+          </div>
+
+          <div class="pt-5 mt-5 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2">
+            <button onclick="selectPolicyAndScroll('${app.id}')" class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-indigo-50 dark:hover:bg-indigo-950/60 text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 text-xs font-semibold transition-colors">
+              Privacy Policy
+            </button>
+            <div class="flex items-center gap-2">
+              <button onclick="openDetailModal('${app.id}')" class="px-3 py-2 rounded-xl border border-slate-200 dark:border-slate-700 hover:bg-slate-50 dark:hover:bg-slate-800 text-xs font-semibold transition-colors">
+                Details
+              </button>
+              <a href="${app.playUrl}" target="_blank" rel="noopener noreferrer" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-sm transition-colors">
+                Google Play
+              </a>
+            </div>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    // Render Privacy Policy Selector Tabs
+    function renderPolicySelector() {
+      const container = document.getElementById("policy-tabs");
+      container.innerHTML = appsList.map(app => {
+        const isActive = app.id === selectedPolicyAppId;
+        return `
+          <button onclick="switchPolicyApp('${app.id}')" class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition-all ${
+            isActive
+              ? "bg-indigo-600 text-white shadow-md shadow-indigo-500/20"
+              : "bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-700"
+          }">
+            ${app.name}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function switchPolicyApp(appId) {
+      selectedPolicyAppId = appId;
+      history.replaceState(null, "", `#privacy-${appId}`);
+      renderPolicySelector();
+      renderPrivacyDocument(appId);
+    }
+
+    function selectPolicyAndScroll(appId) {
+      switchPolicyApp(appId);
+      document.getElementById("privacy-center").scrollIntoView({ behavior: "smooth" });
+    }
+
+    // Render Tailored Privacy Policy for Selected App
+    function renderPrivacyDocument(appId) {
+      const app = appsList.find(a => a.id === appId) || appsList[0];
+      const baseUrl = window.location.origin + window.location.pathname;
+      const fullPolicyUrl = `${baseUrl}#privacy-${app.id}`;
+      document.getElementById("policy-direct-url").textContent = fullPolicyUrl;
+
+      const docEl = document.getElementById("privacy-document");
+      docEl.innerHTML = `
+        <div class="border-b border-slate-200 dark:border-slate-800 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <h3 class="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Privacy Policy for ${app.name}</h3>
+            <p class="text-xs font-mono text-slate-500 dark:text-slate-400 mt-1">Package ID: ${app.packageId} • Effective Date: December 11, 2026</p>
+          </div>
+          <span class="self-start sm:self-center px-3 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-700 dark:text-emerald-300 text-xs font-bold">
+            Google Play Compliant
+          </span>
+        </div>
+
+        <p>
+          <strong>Subha Dhali</strong> ("Developer", "we", "us", or "our") built the <strong>${app.name}</strong> mobile application (<code class="font-mono text-xs bg-slate-200/70 dark:bg-slate-800 px-1.5 py-0.5 rounded">${app.packageId}</code>) as a commercial, ad-supported application. This SERVICE is provided by Subha Dhali and is intended for use as is.
+        </p>
+
+        <div class="space-y-2">
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">1. Information Collection and Use</h4>
+          <p>
+            To provide a reliable and personalized experience inside <strong>${app.name}</strong>, we and our trusted third-party service providers may collect limited technical and user-provided information:
+          </p>
+          <ul class="list-disc pl-5 space-y-1.5">
+            ${app.disclosures.auth ? `<li><strong>Authentication & Account Data (Google Sign-In / Firebase Auth):</strong> When you sign in, we receive your basic profile identifier (Firebase UID), display name, email address, and profile avatar URL solely to authenticate your session and sync your progress.</li>` : `<li><strong>No Mandatory Account Creation:</strong> ${app.name} operates primarily without requiring personal account registration or sensitive personal identity uploads.</li>`}
+            ${app.disclosures.firestore ? `<li><strong>Cloud Storage & App Activity (Firebase Firestore):</strong> Gameplay scores, leaderboard rankings, preferences, or user-initiated messages are securely stored in Google Cloud Firestore using encrypted TLS connections.</li>` : ""}
+            ${app.disclosures.admob ? `<li><strong>Advertising & Device Identifiers (Google AdMob):</strong> We use Google AdMob (<code class="font-mono text-xs">pub-4053690236550719</code>) to display banner, interstitial, or rewarded advertisements. AdMob may automatically collect your device's Google Advertising ID (AAID), IP address, device model, OS version, and ad interaction metrics for ad delivery, frequency capping, and fraud prevention.</li>` : ""}
+            <li><strong>Diagnostics & Crash Logs:</strong> Standard non-identifiable diagnostic logs may be processed via Google Play Services to detect crashes and improve application stability.</li>
+          </ul>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">2. Third-Party Service Providers</h4>
+          <p>
+            The application utilizes official Google services governed by their respective privacy policies:
+          </p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 underline">Google Play Services</a></li>
+            ${app.disclosures.admob ? `<li><a href="https://support.google.com/admob/answer/6128543" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 underline">Google AdMob</a></li>` : ""}
+            ${(app.disclosures.auth || app.disclosures.firestore) ? `<li><a href="https://firebase.google.com/support/privacy" target="_blank" rel="noopener noreferrer" class="text-indigo-600 dark:text-indigo-400 underline">Google Firebase (Authentication & Firestore)</a></li>` : ""}
+          </ul>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">3. Target Audience & Children's Privacy</h4>
+          <p>
+            <strong>${app.name}</strong> is designated for the target audience: <strong>${app.targetAge}</strong>. We do not knowingly collect personally identifiable information from children under 13 (or under 18 for age-restricted titles such as <em>Brain Challenge</em>). If you are a parent or guardian and believe your child has provided personal data, please contact us immediately at <a href="mailto:subhadhali77@gmail.com" class="text-indigo-600 dark:text-indigo-400 underline">subhadhali77@gmail.com</a> so we can promptly erase such records.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">4. Data Security & User Deletion Rights</h4>
+          <p>
+            All network traffic between <strong>${app.name}</strong> and cloud servers is encrypted in transit via HTTPS/TLS. Users may request complete deletion of their account and cloud records at any time through our <a href="#account-deletion" class="text-indigo-600 dark:text-indigo-400 underline font-medium">Account & Data Deletion Portal</a> or by emailing us directly.
+          </p>
+        </div>
+
+        <div class="space-y-2">
+          <h4 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white">5. Contact Us</h4>
+          <p>
+            If you have any questions, privacy concerns, or feedback regarding <strong>${app.name}</strong>, please contact the developer:<br />
+            <strong>Developer Name:</strong> Subha Dhali<br />
+            <strong>Email:</strong> <a href="mailto:subhadhali77@gmail.com" class="text-indigo-600 dark:text-indigo-400 underline">subhadhali77@gmail.com</a><br />
+            <strong>Phone:</strong> +91 6291268069<br />
+            <strong>Location:</strong> Kolkata, West Bengal, India
+          </p>
+        </div>
+      `;
+    }
+
+    function populateDeletionDropdown() {
+      const sel = document.getElementById("del-app-select");
+      sel.innerHTML = appsList.map(app => `<option value="${app.name} (${app.packageId})">${app.name} (${app.packageId})</option>`).join("");
+    }
+
+    // Handle Account Deletion Form Submission
+    function handleDeletionRequest(e) {
+      e.preventDefault();
+      const appName = document.getElementById("del-app-select").value;
+      const userId = document.getElementById("del-user-id").value.trim();
+      const scope = document.getElementById("del-scope").value;
+
+      const subject = encodeURIComponent(`Data Deletion Request - ${appName}`);
+      const body = encodeURIComponent(
+        `Hello Subha Dhali,\n\nI would like to request permanent deletion of my account/data under Google Play Data Safety guidelines.\n\n` +
+        `Application: ${appName}\n` +
+        `Registered Email / ID: ${userId}\n` +
+        `Deletion Scope: ${scope}\n\n` +
+        `Please confirm once the deletion process is completed.\nThank you.`
+      );
+
+      showToast("Opening email client to send deletion request...");
+      window.location.href = `mailto:subhadhali77@gmail.com?subject=${subject}&body=${body}`;
+    }
+
+    // App Detail Modal Controls
+    function openDetailModal(appId) {
+      const app = appsList.find(a => a.id === appId);
+      if (!app) return;
+      const body = document.getElementById("modal-body-content");
+      body.innerHTML = `
+        <div class="flex items-center gap-4">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-br ${app.iconBg || 'from-indigo-600 to-purple-600'} flex items-center justify-center text-white font-extrabold text-xl">
+            ${app.iconText || app.name.substring(0, 2).toUpperCase()}
+          </div>
+          <div>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white">${app.name}</h3>
+            <p class="font-mono text-xs text-slate-500">${app.packageId}</p>
+          </div>
+        </div>
+        <p class="text-sm text-slate-600 dark:text-slate-300 leading-relaxed">${app.description}</p>
+        <div>
+          <h4 class="text-xs font-bold uppercase tracking-wider text-slate-500 mb-2">Key Highlights</h4>
+          <ul class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-medium text-slate-700 dark:text-slate-200">
+            ${(app.features || []).map(f => `<li class="flex items-center gap-2 bg-slate-50 dark:bg-slate-950 p-2.5 rounded-xl border border-slate-200 dark:border-slate-800"><span class="text-emerald-500">✓</span> ${f}</li>`).join("")}
+          </ul>
+        </div>
+        <div class="pt-3 flex flex-wrap gap-3">
+          <button onclick="closeDetailModal(); selectPolicyAndScroll('${app.id}')" class="flex-1 py-2.5 px-4 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 text-xs font-semibold">
+            View Privacy Policy
+          </button>
+          <a href="${app.playUrl}" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-center text-xs font-semibold">
+            Open on Google Play
+          </a>
+        </div>
+      `;
+      document.getElementById("app-detail-modal").classList.remove("hidden");
+    }
+
+    function closeDetailModal() {
+      document.getElementById("app-detail-modal").classList.add("hidden");
+    }
+
+    // Admin Modal Controls
+    function openAdminModal() {
+      document.getElementById("admin-modal").classList.remove("hidden");
+    }
+
+    function closeAdminModal() {
+      document.getElementById("admin-modal").classList.add("hidden");
+    }
+
+    function handleAddNewApp(e) {
+      e.preventDefault();
+      const name = document.getElementById("new-app-name").value.trim();
+      const packageId = document.getElementById("new-app-pkg").value.trim();
+      const category = document.getElementById("new-app-cat").value;
+      const targetAge = document.getElementById("new-app-age").value;
+      const description = document.getElementById("new-app-desc").value.trim();
+      const playUrl = document.getElementById("new-app-url").value.trim() || `https://play.google.com/store/apps/details?id=${packageId}`;
+      const admob = document.getElementById("flag-admob").checked;
+      const auth = document.getElementById("flag-auth").checked;
+      const firestore = document.getElementById("flag-firestore").checked;
+
+      const slug = name.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/(^-|-$)/g, "") || `app-${Date.now()}`;
+
+      const newApp = {
+        id: slug,
+        name,
+        packageId,
+        category,
+        status: "New Release",
+        targetAge,
+        iconBg: "from-indigo-600 to-emerald-500",
+        iconText: name.substring(0, 2).toUpperCase(),
+        playUrl,
+        description,
+        features: [
+          admob ? "AdMob Monetization Ready" : "Ad-Free Experience",
+          auth ? "Google Sign-In Enabled" : "Instant Offline Access",
+          firestore ? "Firebase Cloud Sync" : "Lightweight Local Storage"
+        ],
+        disclosures: { admob, auth, firestore }
+      };
+
+      appsList.unshift(newApp);
+      saveStore();
+      renderApps();
+      renderPolicySelector();
+      populateDeletionDropdown();
+      switchPolicyApp(newApp.id);
+      closeAdminModal();
+      e.target.reset();
+      showToast(`"${name}" added with its own Privacy Policy link!`);
+    }
+
+    function resetDefaultApps() {
+      appsList = [...DEFAULT_APPS];
+      saveStore();
+      renderApps();
+      renderPolicySelector();
+      populateDeletionDropdown();
+      switchPolicyApp("brain-challenge");
+      showToast("Restored default 5 applications.");
+    }
+
+    // Export updated standalone HTML with newly added apps baked in for Firebase Hosting
+    function exportUpdatedHtml() {
+      const currentHtml = document.documentElement.outerHTML;
+      const updatedScriptData = `const DEFAULT_APPS = ${JSON.stringify(appsList, null, 2)};`;
+      const exportedHtml = "<!DOCTYPE html>\n" + currentHtml.replace(/const DEFAULT_APPS = \[[\s\S]*?\];/, updatedScriptData);
+      const blob = new Blob([exportedHtml], { type: "text/html" });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = "index.html";
+      a.click();
+      URL.revokeObjectURL(url);
+      showToast("Downloaded updated index.html ready for Firebase Hosting!");
+    }
+
+    // Clipboard Utilities
+    function copyTextFallback(text, successMsg) {
+      const tempInput = document.createElement("textarea");
+      tempInput.value = text;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      document.execCommand("copy");
+      document.body.removeChild(tempInput);
+      showToast(successMsg);
+    }
+
+    function copyPolicyUrl() {
+      const url = document.getElementById("policy-direct-url").textContent;
+      copyTextFallback(url, "Privacy Policy URL copied for Google Play Console!");
+    }
+
+    function copyCurrentSiteUrl() {
+      const url = window.location.origin + window.location.pathname;
+      copyTextFallback(url, "Developer Website URL copied!");
+    }
+
+    function copyAppAdsTxt() {
+      copyTextFallback("google.com, pub-4053690236550719, DIRECT, f08c47fec0942fa0", "app-ads.txt snippet copied!");
+    }
+
+    // Toast Notification Helper
+    let toastTimer;
+    function showToast(msg) {
+      const toast = document.getElementById("toast");
+      document.getElementById("toast-message").textContent = msg;
+      toast.classList.remove("hidden");
+      setTimeout(() => {
+        toast.classList.remove("translate-y-4", "opacity-0");
+      }, 10);
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add("translate-y-4", "opacity-0");
+        setTimeout(() => toast.classList.add("hidden"), 300);
+      }, 3200);
+    }
+
+    // Theme & Mobile Menu Toggles
+    function toggleTheme() {
+      const isDark = document.documentElement.classList.toggle("dark");
+      localStorage.setItem("subha_theme", isDark ? "dark" : "light");
+    }
+
+    function toggleMobileMenu() {
+      document.getElementById("mobile-menu").classList.toggle("hidden");
+    }
+
+    // Initialize Theme & Store on Page Load
+    (function () {
+      if (localStorage.getItem("subha_theme") === "dark") {
+        document.documentElement.classList.add("dark");
+      }
+      initStore();
+    })();
+  </script>
+</body>
+</html>
