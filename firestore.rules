@@ -1,0 +1,133 @@
+rules_version = '2';
+
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // Reusable Hardened Primitives
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email == 'subhadhali77@gmail.com' ||
+        request.auth.token.email == 'Subhadhali77@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isValidDisclosures(d) {
+      return d is map &&
+        d.keys().hasAll(['admob', 'auth', 'firestore', 'camera', 'offlineOnly', 'location', 'audio']) &&
+        d.keys().hasOnly(['admob', 'auth', 'firestore', 'camera', 'offlineOnly', 'location', 'audio']) &&
+        d.admob is bool &&
+        d.auth is bool &&
+        d.firestore is bool &&
+        d.camera is bool &&
+        d.offlineOnly is bool &&
+        d.location is bool &&
+        d.audio is bool;
+    }
+
+    function isValidAppListing(data) {
+      return data is map &&
+        data.keys().hasAll([
+          'id', 'name', 'packageId', 'category', 'status', 'targetAge',
+          'iconBg', 'iconText', 'playUrl', 'description', 'features',
+          'disclosures', 'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.keys().hasOnly([
+          'id', 'name', 'packageId', 'category', 'status', 'targetAge',
+          'iconBg', 'iconText', 'playUrl', 'description', 'features',
+          'disclosures', 'ownerId', 'createdAt', 'updatedAt'
+        ]) &&
+        data.id is string && data.id.size() >= 1 && data.id.size() <= 100 && data.id.matches('^[a-z0-9\\-]+$') &&
+        data.name is string && data.name.size() >= 1 && data.name.size() <= 120 &&
+        data.packageId is string && data.packageId.size() >= 3 && data.packageId.size() <= 160 &&
+        data.packageId.matches('^[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z0-9_]+)+$') &&
+        data.category in ['Game', 'Utility', 'Communication', 'Medical', 'Education', 'Productivity', 'Entertainment'] &&
+        data.status is string && data.status.size() >= 1 && data.status.size() <= 80 &&
+        data.targetAge is string && data.targetAge.size() >= 1 && data.targetAge.size() <= 80 &&
+        data.iconBg is string && data.iconBg.size() >= 1 && data.iconBg.size() <= 100 &&
+        data.iconText is string && data.iconText.size() >= 1 && data.iconText.size() <= 6 &&
+        data.playUrl is string && data.playUrl.size() >= 10 && data.playUrl.size() <= 300 &&
+        data.playUrl.matches('^https://play\\.google\\.com/store/apps/details\\?id=.*') &&
+        data.description is string && data.description.size() >= 1 && data.description.size() <= 1000 &&
+        data.features is list && data.features.size() <= 12 &&
+        (data.features.size() == 0 || (data.features[0] is string && data.features[0].size() <= 120)) &&
+        isValidDisclosures(data.disclosures) &&
+        data.ownerId is string && data.ownerId.size() >= 1 && data.ownerId.size() <= 128 &&
+        data.createdAt is timestamp &&
+        data.updatedAt is timestamp;
+    }
+
+    // Public App Portfolio Listings (public catalog, zero PII)
+    match /apps/{appId} {
+      allow get: if isValidId(appId);
+      allow list: if true;
+
+      allow create: if isSignedIn() &&
+        isValidId(appId) &&
+        isValidAppListing(incoming()) &&
+        incoming().id == appId &&
+        incoming().ownerId == request.auth.uid &&
+        incoming().createdAt == request.time &&
+        incoming().updatedAt == request.time &&
+        isAdmin();
+
+      allow update: if isSignedIn() &&
+        isValidId(appId) &&
+        isValidAppListing(incoming()) &&
+        isAdmin() &&
+        incoming().id == existing().id &&
+        incoming().ownerId == existing().ownerId &&
+        incoming().createdAt == existing().createdAt &&
+        incoming().updatedAt == request.time &&
+        incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'packageId', 'category', 'status', 'targetAge',
+          'iconBg', 'iconText', 'playUrl', 'description', 'features',
+          'disclosures', 'updatedAt'
+        ]);
+
+      allow delete: if isSignedIn() &&
+        isValidId(appId) &&
+        isAdmin();
+    }
+
+    // Admin RBAC Lookup
+    match /admins/{uid} {
+      allow get: if isSignedIn() && isValidId(uid) && (isOwner(uid) || isAdmin());
+      allow list, create, update, delete: if false;
+    }
+
+    // Connection test probe document
+    match /test/connection {
+      allow get: if resource == null || resource.data is map;
+      allow list, create, update, delete: if false;
+    }
+  }
+}

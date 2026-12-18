@@ -14,6 +14,12 @@ const BLOCKED_PATHS = new Set([
   '/package.json',
   '/package-lock.json',
   '/firebase.json',
+  '/firebase-blueprint.json',
+  '/firestore.rules',
+  '/DRAFT_firestore.rules',
+  '/security_spec.md',
+  '/firestore.rules.test.ts',
+  '/eslint.config.mjs',
 ]);
 
 app.use((req, res, next) => {
@@ -24,6 +30,11 @@ app.use((req, res, next) => {
 });
 
 app.use(express.static(__dirname, { dotfiles: 'ignore' }));
+
+// Support clean /privacy/<package_id> routes
+app.get('/privacy/:packageId', (req, res) => {
+  res.sendFile(path.join(__dirname, 'index.html'));
+});
 
 app.use((req, res) => {
   res.status(404).sendFile(path.join(__dirname, '404.html'));

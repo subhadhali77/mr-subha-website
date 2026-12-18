@@ -1,0 +1,153 @@
+{
+  "entities": {
+    "AppListing": {
+      "title": "AppListing",
+      "description": "Public Android application listing and privacy disclosure metadata for Subha Dhali Studio.",
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "URL-safe unique identifier / slug for the app.",
+          "minLength": 1,
+          "maxLength": 100,
+          "pattern": "^[a-z0-9\\-]+$"
+        },
+        "name": {
+          "type": "string",
+          "description": "Display name of the application.",
+          "minLength": 1,
+          "maxLength": 120
+        },
+        "packageId": {
+          "type": "string",
+          "description": "Exact Google Play Store package identifier.",
+          "minLength": 3,
+          "maxLength": 160,
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_]*(\\.[a-zA-Z0-9_]+)+$"
+        },
+        "category": {
+          "type": "string",
+          "description": "Application category.",
+          "enum": [
+            "Game",
+            "Utility",
+            "Communication",
+            "Medical",
+            "Education",
+            "Productivity",
+            "Entertainment"
+          ]
+        },
+        "status": {
+          "type": "string",
+          "description": "Release status (Published / Active or Closed Testing).",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "targetAge": {
+          "type": "string",
+          "description": "Target age rating.",
+          "minLength": 1,
+          "maxLength": 80
+        },
+        "iconBg": {
+          "type": "string",
+          "description": "Tailwind gradient classes for app icon badge.",
+          "minLength": 1,
+          "maxLength": 100
+        },
+        "iconText": {
+          "type": "string",
+          "description": "Short 1-6 character icon monogram or logo text.",
+          "minLength": 1,
+          "maxLength": 6
+        },
+        "playUrl": {
+          "type": "string",
+          "format": "uri",
+          "description": "Generated Google Play Store listing URL.",
+          "minLength": 10,
+          "maxLength": 300
+        },
+        "description": {
+          "type": "string",
+          "description": "Short application description.",
+          "minLength": 1,
+          "maxLength": 1000
+        },
+        "features": {
+          "type": "array",
+          "description": "Bounded list of up to 12 highlight feature labels."
+        },
+        "disclosures": {
+          "type": "object",
+          "description": "Boolean flags controlling tailored Privacy Policy disclosures (admob, auth, firestore, camera, offlineOnly, location, audio)."
+        },
+        "ownerId": {
+          "type": "string",
+          "description": "Firebase Auth UID of the developer admin who created the record.",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "createdAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the listing was created."
+        },
+        "updatedAt": {
+          "type": "string",
+          "format": "date-time",
+          "description": "Server timestamp when the listing was last updated."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "packageId",
+        "category",
+        "status",
+        "targetAge",
+        "iconBg",
+        "iconText",
+        "playUrl",
+        "description",
+        "features",
+        "disclosures",
+        "ownerId",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "AdminRecord": {
+      "title": "AdminRecord",
+      "description": "Optional admin UID lookup record for RBAC.",
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 128
+        },
+        "role": {
+          "type": "string",
+          "enum": ["admin"]
+        }
+      },
+      "required": ["uid", "role"]
+    }
+  },
+  "firestore": {
+    "/apps/{appId}": {
+      "schema": {
+        "$ref": "#/entities/AppListing"
+      },
+      "description": "Publicly readable app portfolio listings; writable only by verified developer admin."
+    },
+    "/admins/{uid}": {
+      "schema": {
+        "$ref": "#/entities/AdminRecord"
+      },
+      "description": "Admin RBAC lookup documents."
+    }
+  }
+}

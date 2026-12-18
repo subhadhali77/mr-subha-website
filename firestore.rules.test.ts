@@ -1,0 +1,103 @@
+/**
+ * Phase 0: Payload-First Security Test Spec for Subha Dhali Studio Firestore Rules.
+ * Intended for verification against the Firestore Rules Emulator (@firebase/rules-unit-testing).
+ */
+
+export const DIRTY_DOZEN_PAYLOADS = [
+  {
+    name: '1. Unauthenticated Create',
+    auth: null,
+    op: 'create',
+    path: 'apps/fake-app',
+    data: { id: 'fake-app', name: 'Fake' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '2. Non-Admin Authenticated Create',
+    auth: { uid: 'user-123', email: 'attacker@gmail.com', email_verified: true },
+    op: 'create',
+    path: 'apps/hacked-app',
+    data: { id: 'hacked-app', name: 'Hacked' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '3. Unverified Admin Email Spoof',
+    auth: { uid: 'spoof-uid', email: 'subhadhali77@gmail.com', email_verified: false },
+    op: 'create',
+    path: 'apps/hero-liquid-puzzle',
+    data: { id: 'hero-liquid-puzzle', name: 'Hero' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '4. Shadow Field Injection',
+    auth: { uid: 'admin-uid', email: 'subhadhali77@gmail.com', email_verified: true },
+    op: 'create',
+    path: 'apps/test-app',
+    data: { id: 'test-app', isVerifiedAdmin: true },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '5. OwnerId Spoofing',
+    auth: { uid: 'admin-uid', email: 'subhadhali77@gmail.com', email_verified: true },
+    op: 'create',
+    path: 'apps/test-app',
+    data: { id: 'test-app', ownerId: 'other-uid' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '6. Client Timestamp Forgery',
+    auth: { uid: 'admin-uid', email: 'subhadhali77@gmail.com', email_verified: true },
+    op: 'create',
+    path: 'apps/test-app',
+    data: { id: 'test-app', createdAt: new Date('2020-01-01T00:00:00Z') },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '7. Immutable Field Mutation on Update',
+    auth: { uid: 'admin-uid', email: 'subhadhali77@gmail.com', email_verified: true },
+    op: 'update',
+    path: 'apps/hero-liquid-puzzle',
+    data: { ownerId: 'new-owner-uid' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '8. Malicious Play URL Injection',
+    auth: { uid: 'admin-uid', email: 'subhadhali77@gmail.com', email_verified: true },
+    op: 'create',
+    path: 'apps/xss-app',
+    data: { id: 'xss-app', playUrl: 'javascript:alert(1)' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '9. Path ID Poisoning',
+    auth: { uid: 'admin-uid', email: 'subhadhali77@gmail.com', email_verified: true },
+    op: 'create',
+    path: 'apps/invalid$id',
+    data: { id: 'invalid$id' },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '10. Unbounded Features Array',
+    auth: { uid: 'admin-uid', email: 'subhadhali77@gmail.com', email_verified: true },
+    op: 'create',
+    path: 'apps/spam-app',
+    data: { id: 'spam-app', features: Array(50).fill('feat') },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '11. Malformed Disclosures Map',
+    auth: { uid: 'admin-uid', email: 'subhadhali77@gmail.com', email_verified: true },
+    op: 'create',
+    path: 'apps/bad-disclosures',
+    data: { id: 'bad-disclosures', disclosures: { admob: 'yes' } },
+    expected: 'PERMISSION_DENIED',
+  },
+  {
+    name: '12. Privilege Escalation on /admins/{uid}',
+    auth: { uid: 'user-123', email: 'attacker@gmail.com', email_verified: true },
+    op: 'create',
+    path: 'admins/user-123',
+    data: { uid: 'user-123', role: 'admin' },
+    expected: 'PERMISSION_DENIED',
+  },
+];
